@@ -262,7 +262,7 @@ main, .nav, .footer { position: relative; z-index: 1; }
   padding-inline-end: 28px;
 }
 .field select:invalid { color: var(--ash); }
-.field option { background: var(--surface); color: var(--bone); }
+option { background: var(--surface); color: var(--bone); }
 .field small { text-transform: none; font-weight: 400; letter-spacing: 0; }
 .field em { font-style: normal; font-size: 13px; color: var(--spark); }
 /* visually hidden in place (no off-screen offset, which would create sideways scroll in right-to-left pages) */
@@ -917,3 +917,47 @@ body { transition: background-color .3s ease, color .3s ease; }
   .ny__card { flex-direction: column; align-items: flex-start; gap: 12px; padding: 0 20px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .ny__roll { animation: none; } }
+
+/* ---------- Dropdown lists (site + dashboard) ----------
+   Real <select>s with a styled list, matching the nav menu. Browsers without support keep their own list. */
+@supports (appearance: base-select) {
+  .field select, .tk-select, select.ce__input,
+  .field select::picker(select), .tk-select::picker(select), select.ce__input::picker(select) { appearance: base-select; }
+
+  .field select, .tk-select, select.ce__input { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; scroll-margin-block: 96px 270px; }
+  .field select { background: none; padding-inline-end: 4px; }
+  .field select:hover { border-bottom-color: var(--ash); }
+  .field select:open { border-bottom-color: var(--accent); }
+  .tk-select:hover, .tk-select:open, select.ce__input:open { border-color: var(--accent); }
+
+  select::picker-icon {
+    content: ""; flex: none; width: 8px; height: 8px; margin-inline: 4px; color: var(--ash);
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg); transition: transform .2s ease;
+  }
+  select:open::picker-icon { transform: translateY(2px) rotate(225deg); color: var(--accent); }
+
+  select::picker(select) {
+    position-area: block-end span-inline-end; position-try-fallbacks: none; /* always below the field, never above */
+    box-sizing: border-box; min-width: anchor-size(width); max-height: 340px; margin-block: 8px; padding: 8px;
+    background: var(--void); color: var(--bone); border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+    opacity: 0; transform: translateY(-6px);
+    transition: opacity .18s ease, transform .18s ease, display .18s allow-discrete, overlay .18s allow-discrete;
+  }
+  select:open::picker(select) { opacity: 1; transform: none; }
+  @starting-style { select:open::picker(select) { opacity: 0; transform: translateY(-6px); } }
+
+  select option {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 40px; padding: 8px 14px; border-radius: 12px; cursor: pointer;
+    background: none; color: var(--bone); font: 400 16px/1.4 var(--font);
+  }
+  select option:disabled { display: none; } /* the "Choose one" prompt isn't a choice */
+  select option:hover, select option:focus { background: var(--hover); outline: none; }
+  select option:focus-visible { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  select option:checked { color: var(--accent); font-weight: 600; }
+  select option::checkmark { order: 1; content: "✓"; color: var(--accent); }
+  .tk-select option, select.ce__input option { min-height: 38px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { select::picker(select), select::picker-icon { transition: none; } }

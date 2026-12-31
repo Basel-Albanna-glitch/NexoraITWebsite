@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { AmbientField } from "@/components/Constellation";
+import { DropdownRoom } from "@/components/DropdownRoom";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { RevealObserver } from "@/components/Reveal";
@@ -65,6 +66,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         <AmbientField />
         <RevealObserver />
+        <DropdownRoom />
         <Tracker />
         <Nav lang={lang} services={services.map((s) => ({ slug: s.slug, title: s.title }))}
              pages={pages.map((p) => ({ slug: p.slug, label: p.navLabel }))}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DropdownRoom } from "@/components/DropdownRoom";
 import { getAdminLang } from "@/lib/admin-session";
 import { fontVars } from "@/lib/fonts";
 import { dirOf } from "@/lib/i18n";
@@ -17,7 +18,7 @@ export default async function AdminRootLayout({ children }: { children: React.Re
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="admin">{children}</body>
+      <body className="admin"><DropdownRoom />{children}</body>
     </html>
   );
 }
