@@ -5,7 +5,7 @@ export const ADMIN_LANG_COOKIE = "nx_admin_lang";
 
 const en = {
   dashboard: "Dashboard",
-  nav: { overview: "Overview", messages: "Messages", projects: "Projects", content: "Website text", settings: "Settings", viewSite: "View site", signOut: "Sign out", menu: "Menu" },
+  nav: { overview: "Overview", messages: "Messages", tickets: "Tickets", projects: "Projects", content: "Website text", settings: "Settings", viewSite: "View site", signOut: "Sign out", menu: "Menu" },
   common: { save: "Save changes", saving: "Saving…", saved: "Saved — the website is updated.", cancel: "Cancel", delete: "Delete", edit: "Edit", back: "Back", english: "English", arabic: "Arabic", error: "Couldn't save. Try again.", signedOut: "You were signed out — sign in again in a new tab, then save.", optional: "optional", onePerLine: "one per line", addRow: "+ Add", remove: "Remove", moveUp: "Move up", moveDown: "Move down" },
   login: { title: "Dashboard", password: "Password", signIn: "Sign in", signingIn: "Signing in…", wrong: "Wrong password.", tooMany: "Too many attempts. Try again in 15 minutes.", noConn: "Couldn't sign in — check your connection.", locked: "The dashboard is locked until a password is set. Add ADMIN_PASSWORD=your-password to the .env.local file in the website folder, then restart the site." },
   overview: {
@@ -24,6 +24,16 @@ const en = {
     confirmDelete: "Delete this message? This can't be undone.", service: "Service", company: "Company", received: "Received",
     language: "Sent from", emailed: "Emailed to you", notEmailed: "Not emailed (email isn't set up) — it's only here.",
     select: "Select a message to read it.", search: "Search name, email or text",
+  },
+  tickets: {
+    title: "Tickets", all: "All", empty: "No tickets here.", search: "Search number, name or text", select: "Select a ticket to open it.",
+    statuses: { open: "Needs reply", progress: "In progress", waiting: "Waiting on customer", solved: "Solved" },
+    priorities: { low: "Low", medium: "Medium", high: "High", urgent: "Urgent" },
+    status: "Status", priority: "Priority", system: "System", opened: "Opened", customer: "Customer", team: "You", note: "Team note",
+    reply: "Reply to customer", noteTab: "Team note", replyPh: "Write your reply…", notePh: "Only you can see this note…",
+    send: "Send reply", sendSolve: "Send and mark solved", saveNote: "Save note", sending: "Sending…",
+    notEmailed: "Not emailed yet. The customer sees it on their ticket page.", copyLink: "Copy customer link", copied: "Link copied",
+    delete: "Delete", confirmDelete: (id: string) => `Delete ticket ${id} and its whole conversation? This can't be undone.`,
   },
   projects: {
     title: "Projects", count: (n: number) => `${n} project${n === 1 ? "" : "s"} · The order here is the order on the website.`,
@@ -73,7 +83,7 @@ export type AdminDict = typeof en;
 
 const ar: AdminDict = {
   dashboard: "لوحة التحكم",
-  nav: { overview: "نظرة عامة", messages: "الرسائل", projects: "المشاريع", content: "نصوص الموقع", settings: "الإعدادات", viewSite: "عرض الموقع", signOut: "تسجيل الخروج", menu: "القائمة" },
+  nav: { overview: "نظرة عامة", messages: "الرسائل", tickets: "التذاكر", projects: "المشاريع", content: "نصوص الموقع", settings: "الإعدادات", viewSite: "عرض الموقع", signOut: "تسجيل الخروج", menu: "القائمة" },
   common: { save: "حفظ التغييرات", saving: "جارٍ الحفظ…", saved: "تم الحفظ — تم تحديث الموقع.", cancel: "إلغاء", delete: "حذف", edit: "تعديل", back: "رجوع", english: "الإنجليزية", arabic: "العربية", error: "تعذّر الحفظ. حاول مرة أخرى.", signedOut: "تم تسجيل خروجك — سجّل الدخول من جديد في تبويب آخر ثم احفظ.", optional: "اختياري", onePerLine: "واحد في كل سطر", addRow: "+ إضافة", remove: "إزالة", moveUp: "للأعلى", moveDown: "للأسفل" },
   login: { title: "لوحة التحكم", password: "كلمة المرور", signIn: "تسجيل الدخول", signingIn: "جارٍ الدخول…", wrong: "كلمة المرور غير صحيحة.", tooMany: "محاولات كثيرة. حاول بعد 15 دقيقة.", noConn: "تعذّر تسجيل الدخول — تحقق من الاتصال.", locked: "لوحة التحكم مقفلة حتى تُضبط كلمة مرور. أضف ADMIN_PASSWORD=كلمة-المرور إلى ملف ‎.env.local‎ في مجلد الموقع، ثم أعد تشغيل الموقع." },
   overview: {
@@ -92,6 +102,16 @@ const ar: AdminDict = {
     confirmDelete: "حذف هذه الرسالة؟ لا يمكن التراجع عن ذلك.", service: "الخدمة", company: "الشركة", received: "تاريخ الاستلام",
     language: "أُرسلت من", emailed: "أُرسلت إلى بريدك", notEmailed: "لم تُرسل بالبريد (البريد غير مُعدّ) — موجودة هنا فقط.",
     select: "اختر رسالة لقراءتها.", search: "ابحث بالاسم أو البريد أو النص",
+  },
+  tickets: {
+    title: "التذاكر", all: "الكل", empty: "لا توجد تذاكر هنا.", search: "ابحث بالرقم أو الاسم أو النص", select: "اختر تذكرة لفتحها.",
+    statuses: { open: "بحاجة إلى رد", progress: "قيد العمل", waiting: "بانتظار العميل", solved: "تم الحل" },
+    priorities: { low: "منخفضة", medium: "متوسطة", high: "عالية", urgent: "عاجلة" },
+    status: "الحالة", priority: "الأولوية", system: "النظام", opened: "تاريخ الفتح", customer: "العميل", team: "أنت", note: "ملاحظة داخلية",
+    reply: "رد على العميل", noteTab: "ملاحظة داخلية", replyPh: "اكتب ردك…", notePh: "هذه الملاحظة لا يراها أحد سواك…",
+    send: "إرسال الرد", sendSolve: "إرسال وتعليم كمحلولة", saveNote: "حفظ الملاحظة", sending: "جارٍ الإرسال…",
+    notEmailed: "لم تُرسل بالبريد بعد. يراها العميل في صفحة تذكرته.", copyLink: "نسخ رابط العميل", copied: "تم نسخ الرابط",
+    delete: "حذف", confirmDelete: (id: string) => `حذف التذكرة ${id} والمحادثة كاملة؟ لا يمكن التراجع عن ذلك.`,
   },
   projects: {
     title: "المشاريع", count: (n: number) => `${n} ${n === 1 ? "مشروع" : n === 2 ? "مشروعان" : n <= 10 ? "مشاريع" : "مشروعًا"} · الترتيب هنا هو ترتيبها على الموقع.`,

@@ -36,6 +36,7 @@ export function Nav({ lang, t, services, pages = [] }: Props) {
     { path: "/work", label: t.nav.work },
     { path: "/about", label: t.nav.about },
     ...pages.map((p) => ({ path: `/${p.slug}`, label: p.label })),
+    { path: "/support", label: t.nav.support },
     { path: "/contact", label: t.nav.contact },
   ];
   const isActive = (p: string) => path === p || path.startsWith(p + "/");

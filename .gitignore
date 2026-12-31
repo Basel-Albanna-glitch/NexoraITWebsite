@@ -10,6 +10,8 @@ storage/
 
 # private runtime data (stays on the server, never in git)
 data/messages.json
+data/tickets.json
+data/ticket-counter.json
 data/stats.json
 data/*.tmp
 .gstack/

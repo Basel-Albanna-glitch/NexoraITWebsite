@@ -23,6 +23,7 @@ export async function Footer({ lang }: { lang: Locale }) {
           <Link href={href(lang, "/work")}>{t.footer.ourWork}</Link>
           <Link href={href(lang, "/about")}>{t.footer.about}</Link>
           {pages.map((p) => <Link key={p.slug} href={href(lang, `/${p.slug}`)}>{p.navLabel}</Link>)}
+          <Link href={href(lang, "/support")}>{t.nav.support}</Link>
           <Link href={href(lang, "/contact")}>{t.footer.contact}</Link>
           <Link href={href(lang, "/privacy")}>{t.footer.privacy}</Link>
         </nav>

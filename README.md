@@ -24,6 +24,7 @@ Sign in with `ADMIN_PASSWORD` from `.env.local`. English/Arabic switch, light/da
 - **Overview**: visitors, page views, top pages, language, referrers, messages by service (7 / 30 / 90 days).
   Stats are anonymous: no cookies, no IPs stored; your own signed-in visits aren't counted.
 - **Messages**: every contact-form submission, even when email isn't set up. Mark new/read/done, reply by email, delete.
+- **Tickets**: support tickets from `/support`. Reply, add team-only notes, set status and priority, copy the customer's link.
 - **Projects**: add/edit/hide/delete/reorder, pictures & videos, English + Arabic text.
 - **Website text**: every page and service, English and Arabic side by side.
 - **Settings**: email, phone, WhatsApp, location, hours, social links.
@@ -35,6 +36,7 @@ Where things are stored (back these up):
 | Site text & settings | `data/content.json` |
 | Projects | `data/projects.json` |
 | Messages | `data/messages.json` |
+| Support tickets | `data/tickets.json`, `data/ticket-counter.json` (last number used) |
 | Visit stats | `data/stats.json` |
 | Uploaded pictures & videos | `storage/uploads/` (served at `/media/...`) |
 
@@ -48,6 +50,17 @@ uploads in **Vercel Blob** (`uploads/…`). Until something is saved, Redis fall
 
 `POST /api/contact` validates the message, blocks bots (honeypot + per-IP rate limit), saves it to the dashboard inbox,
 then emails it via SMTP if `CONTACT_TO` and `SMTP_*` are set in `.env.local`.
+
+## Support tickets
+
+Customers open a ticket at `/support` (`/ar/support`) and follow it on a private page, `/support/<secret key>`; no account
+needed. If they lose the link, the ticket number plus their email finds it again.
+
+- A customer reply sets the ticket to "Needs reply" (and reopens a solved one); your reply sets it to "Waiting on customer".
+- Tickets are numbered in order: `NX-00001`, `NX-00002`… A deleted ticket's number is never reused.
+- Team notes stay in the dashboard: `toPublicTicket` in `lib/tickets.ts` decides what a customer can see.
+- With `SMTP_*` set, customers get a confirmation and your replies by email; with `CONTACT_TO` too, you're emailed about
+  new tickets and customer replies. Links use `NEXT_PUBLIC_SITE_URL`, so set it. Without email everything still works on the site.
 
 ## Deploy
 

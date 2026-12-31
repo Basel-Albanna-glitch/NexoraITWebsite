@@ -9,7 +9,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { services, customPages = [] } = await getContent();
   const paths = [
-    "/", "/services", ...services.map((s) => `/services/${s.slug}`), "/work", "/about", "/contact", "/privacy",
+    "/", "/services", ...services.map((s) => `/services/${s.slug}`), "/work", "/about", "/support", "/contact", "/privacy",
     ...customPages.filter((p) => p.published).map((p) => `/${p.slug}`),
   ];
   return LOCALES.flatMap((lang) =>

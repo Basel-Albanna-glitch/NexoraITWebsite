@@ -3,11 +3,16 @@ import { notFound } from "next/navigation";
 import { Arrow } from "@/components/Arrow";
 import { Constellation } from "@/components/Constellation";
 import { ContactForm } from "@/components/ContactForm";
+import { NewYear } from "@/components/NewYear";
 import { WorkShowcase } from "@/components/WorkShowcase";
 import { getPage, getServices } from "@/lib/content-store";
 import { getDictionary, href, isLocale } from "@/lib/i18n";
+import { showNewYear } from "@/lib/new-year";
 import { alternates } from "@/lib/seo";
 import type { Metadata } from "next";
+
+// Rebuilt at most hourly, so the New Year greeting goes away on time without a new deploy.
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -22,6 +27,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <main id="top">
+      {showNewYear() && <NewYear t={t.newYear} />}
+
       {/* HERO */}
       <section className="hero wrap">
         <div className="hero__text">

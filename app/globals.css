@@ -409,6 +409,12 @@ main, .nav, .footer { position: relative; z-index: 1; }
   .contact-grid { grid-template-columns: 1fr; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
+/* Small laptops: tighter spacing so every tab still fits on one line. */
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .nav__inner { gap: 18px; }
+  .nav__links { gap: 18px; }
+  .nav__links a { white-space: nowrap; }
+}
 /* Compact (hamburger) nav up to 1024px: the full desktop nav row needs ~950px in English and wraps in Arabic (ISSUE-001). */
 @media (max-width: 1024px) {
   .nav__inner { gap: 16px; height: 72px; }
@@ -848,3 +854,66 @@ body { transition: background-color .3s ease, color .3s ease; }
   .ce-row .a-badge, .ce-row .a-row__actions { grid-column: 2 / -1; }
   .ce-addform .ce__cols { grid-template-columns: 1fr; }
 }
+
+/* ---------- Support tickets (site + dashboard) ---------- */
+.support-grid { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(36px, 6vw, 96px); align-items: start; padding-bottom: clamp(60px, 10vw, 120px); }
+.support__title { margin: 0 0 24px; font-size: 24px; font-weight: 400; letter-spacing: -0.02em; }
+.support__find { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(24px, 3vw, 48px); }
+.support__find p { margin: 0 0 24px; font-size: 16px; color: var(--mist); }
+.form--stack { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.form--stack > .a-btn { justify-self: start; }
+.urgency { flex-flow: row wrap; gap: 10px; border: 0; margin: 0; padding: 0; }
+.urgency legend { padding: 0; margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ash); }
+.ticket { max-width: 880px; padding-top: clamp(36px, 6vw, 72px); padding-bottom: clamp(60px, 10vw, 120px); }
+.ticket .heading, .inbox__head h2, .thread__body { overflow-wrap: anywhere; }
+.ticket__facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 24px 0; padding: 16px 0; border-block: 1px solid var(--line); }
+.ticket__facts dt { font-size: 13px; color: var(--ash); }
+.ticket__facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 400; }
+.ticket__status { color: var(--accent); }
+.ticket__status.is-waiting { color: var(--spark); }
+.ticket__status.is-solved { color: var(--ok); }
+.ticket__keep { margin: 0; font-size: 15px; color: var(--mist); }
+.ticket__reply { margin: 36px 0; }
+.thread { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 14px; }
+.thread__msg { padding: 16px 20px; border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
+.thread__msg.is-team { background: var(--hover); }
+.thread__msg.is-note { border-style: dashed; border-color: var(--spark); }
+.thread__who { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: 0 0 6px; font-size: 14px; }
+.thread__who strong { font-weight: 600; }
+.thread__who time { font-size: 13px; color: var(--ash); }
+.thread__body { margin: 0; white-space: pre-wrap; font-size: 17px; font-weight: 300; line-height: 1.65; }
+.thread .caption { margin-top: 8px; }
+.tk-prio.is-high { color: var(--spark); font-weight: 600; }
+.tk-prio.is-urgent { color: var(--danger); font-weight: 600; }
+.tk-select { font: 400 15px var(--font); color: var(--bone); background: var(--void); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.tk-composer { display: grid; gap: 12px; justify-items: start; }
+.tk-composer textarea { width: 100%; font: 400 16px/1.6 var(--font); color: var(--bone); background: var(--hover); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; resize: vertical; }
+.tk-composer textarea:focus { outline: none; border-color: var(--accent); }
+.tk-composer.is-note textarea { border-style: dashed; border-color: var(--spark); }
+.tk-foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+[lang="ar"] .urgency legend, [lang="ar"] .support__title { letter-spacing: 0; text-transform: none; }
+@media (max-width: 960px) {
+  .support-grid { grid-template-columns: 1fr; }
+  .support__find { border-inline-start: 0; border-top: 1px solid var(--line); padding: 36px 0 0; }
+}
+
+/* ---------- New Year greeting (home page, until the end of January 2027) ---------- */
+.ny { padding-top: 12px; }
+.ny__card {
+  display: flex; align-items: center; gap: clamp(20px, 4vw, 48px);
+  background: var(--accent-ink); color: #fff; border-radius: var(--radius); overflow: hidden;
+  padding-inline-start: clamp(20px, 3vw, 40px);
+  border: 1px solid var(--line);
+}
+.ny__year { display: flex; align-items: center; flex: none; margin: 0; font: 900 clamp(56px, 8vw, 104px)/1 var(--font-mulish), "Mulish", sans-serif; font-feature-settings: "lnum", "tnum"; }
+.ny__reel { height: 1.3em; margin-inline-start: .04em; padding-inline: .06em; overflow: hidden; background: #7ab8e6; color: #00102e; }
+.ny__roll { display: block; transform: translateY(-50%); animation: ny-roll 1.1s .7s cubic-bezier(.6, 0, .2, 1) backwards; }
+.ny__roll span { display: block; height: 1.3em; line-height: 1.3em; }
+@keyframes ny-roll { from { transform: translateY(0); } }
+.ny__title { margin: 0; font-size: clamp(22px, 3vw, 36px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.ny__text { margin: 6px 0 0; font-size: clamp(14px, 1.4vw, 17px); font-weight: 300; line-height: 1.5; color: #b9d3e8; }
+[lang="ar"] .ny__title { letter-spacing: 0; line-height: 1.5; }
+@media (max-width: 600px) {
+  .ny__card { flex-direction: column; align-items: flex-start; gap: 12px; padding: 0 20px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .ny__roll { animation: none; } }

@@ -51,7 +51,7 @@ export interface SiteContent { settings: Settings; pages: PagesContent; services
 export const SHAPES: ShapeName[] = ["brain", "globe", "wave", "lattice", "torus", "phone"];
 
 /** Addresses already used by the site, so a new page can't take them over. */
-export const RESERVED_SLUGS = ["services", "work", "about", "contact", "privacy", "admin", "api", "media", "en", "ar", "_next"];
+export const RESERVED_SLUGS = ["services", "work", "about", "contact", "support", "privacy", "admin", "api", "media", "en", "ar", "_next"];
 
 /** Latin-only URL slug: "Our Pricing!" → "our-pricing". Empty for names without Latin letters/digits. */
 export const toSlug = (s: string) =>

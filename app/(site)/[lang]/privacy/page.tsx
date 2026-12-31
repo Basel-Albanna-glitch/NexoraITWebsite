@@ -5,7 +5,7 @@ import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
 import { alternates } from "@/lib/seo";
 
 // Plain-language starting point — have it reviewed for your jurisdiction before relying on it.
-const UPDATED: Record<Locale, string> = { en: "15 October 2026", ar: "15 تشرين الأول 2026" };
+const UPDATED: Record<Locale, string> = { en: "1 January 2027", ar: "1 كانون الثاني 2027" };
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/privacy">): Promise<Metadata> {
   const { lang } = await params;
@@ -31,10 +31,11 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
           <p>توضّح هذه السياسة المعلومات التي تجمعها NexoraIT («نحن») عبر هذا الموقع، وكيف نستخدمها، والخيارات المتاحة لك.</p>
           <h2>المعلومات التي نجمعها</h2>
           <p>عند استخدام نموذج التواصل نجمع البيانات التي تختار مشاركتها: الاسم والبريد الإلكتروني واسم الشركة والخدمة التي تهمّك ورسالتك. ونحتفظ أيضًا بإحصاءات زيارات مجهولة الهوية (الصفحات التي تمت زيارتها ولغتها) دون ملفات تعريف الارتباط ودون حفظ عناوين IP.</p>
+          <p>عند فتح تذكرة دعم نحتفظ أيضًا بموضوعها وأولويتها والمحادثة. يستطيع كل من يملك الرابط الخاص بالتذكرة قراءتها، لذا احتفظ به لنفسك.</p>
           <p>لا نستخدم ملفات تعريف ارتباط إعلانية أو تحليلية على هذا الموقع.</p>
           <h2>كيف نستخدمها</h2>
           <ul>
-            <li>للرد على استفسارك ومناقشة مشروعك.</li>
+            <li>للرد على استفسارك وحل تذاكر الدعم ومناقشة مشروعك.</li>
             <li>لإعداد العروض، وفي حال أصبحت عميلًا، لتقديم خدماتنا.</li>
             <li>لحماية الموقع من الرسائل المزعجة وإساءة الاستخدام.</li>
           </ul>
@@ -42,7 +43,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
           <h2>مع من نشاركها</h2>
           <p>فقط مع مزوّدي الخدمات الذين يساعدوننا في تشغيل الموقع والبريد الإلكتروني (مثل مزوّد الاستضافة والبريد)، مع التزامهم بحمايتها واستخدامها نيابة عنا فقط — أو عندما يفرض القانون ذلك.</p>
           <h2>مدة الاحتفاظ</h2>
-          <p>نحتفظ بالاستفسارات طوال المدة اللازمة للرد والمتابعة، ولمدة تصل إلى سنتين بعد ذلك، ما لم تصبح عميلًا أو تطلب حذفها قبل ذلك.</p>
+          <p>نحتفظ بالاستفسارات وتذاكر الدعم طوال المدة اللازمة للرد والمتابعة، ولمدة تصل إلى سنتين بعد ذلك، ما لم تصبح عميلًا أو تطلب حذفها قبل ذلك.</p>
           <h2>حقوقك</h2>
           <p>يمكنك في أي وقت أن تطلب الاطلاع على معلوماتك لدينا أو تصحيحها أو حذفها. راسلنا على {mail} وسنرد عليك سريعًا.</p>
           <h2>التغييرات</h2>
@@ -69,10 +70,14 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
           company name, the service you&apos;re interested in and your message. We also keep anonymous visit statistics
           (which pages were viewed and in which language) without cookies and without storing IP addresses.
         </p>
+        <p>
+          When you open a support ticket we also keep its subject, priority and the conversation. Anyone who has
+          the private link to a ticket can read it, so please keep that link to yourself.
+        </p>
         <p>We do not use advertising or analytics cookies on this website.</p>
         <h2>How we use it</h2>
         <ul>
-          <li>To reply to your enquiry and discuss your project.</li>
+          <li>To reply to your enquiry, solve support tickets and discuss your project.</li>
           <li>To prepare proposals and, if you become a client, to deliver our services.</li>
           <li>To protect this website against spam and misuse.</li>
         </ul>
@@ -85,7 +90,7 @@ export default async function PrivacyPage({ params }: PageProps<"/[lang]/privacy
         </p>
         <h2>How long we keep it</h2>
         <p>
-          Enquiries are kept for as long as needed to respond and follow up, and for up to two years afterwards
+          Enquiries and support tickets are kept for as long as needed to respond and follow up, and for up to two years afterwards
           unless you become a client or ask us to delete them sooner.
         </p>
         <h2>Your rights</h2>

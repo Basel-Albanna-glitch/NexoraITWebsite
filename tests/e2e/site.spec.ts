@@ -32,3 +32,19 @@ test("unknown pages return 404 in both languages", async ({ request }) => {
   expect((await request.get("/no-such-page")).status()).toBe(404);
   expect((await request.get("/ar/no-such-page")).status()).toBe(404);
 });
+
+test("support form shows Arabic validation messages without sending", async ({ page }) => {
+  let posted = false;
+  page.on("request", (r) => { if (r.url().includes("/api/tickets")) posted = true; });
+  await page.goto("/ar/support");
+  await page.getByRole("button", { name: "افتح التذكرة" }).click();
+  await expect(page.getByText("يرجى كتابة موضوع قصير.")).toBeVisible();
+  expect(posted).toBe(false);
+});
+
+test("an unknown ticket link is a 404, and the ticket dashboard needs a login", async ({ page, request }) => {
+  expect((await request.get("/support/not-a-real-key")).status()).toBe(404);
+  expect((await request.delete("/api/admin/tickets/NX-000000")).status()).toBe(401);
+  await page.goto("/admin/tickets");
+  await expect(page).toHaveURL(/\/admin\/login$/);
+});
